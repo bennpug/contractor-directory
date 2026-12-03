@@ -1,0 +1,30 @@
+:root { --accent: #e02692; }
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    margin: 0;
+    background: #f6f6f8;
+    color: #222;
+}
+header { background: var(--accent); color: white; padding: 1.25rem 2rem; }
+header h1 { margin: 0 0 .25rem; }
+header p { margin: 0; opacity: .9; }
+main { max-width: 1200px; margin: 1.5rem auto; padding: 0 1rem; }
+.panel { background: white; border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+         box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1rem; }
+.filters label { display: flex; flex-direction: column; font-size: .85rem; gap: .25rem; }
+select, input[type=file] { padding: .35rem; }
+button { cursor: pointer; background: var(--accent); color: white; border: 0; border-radius: 4px;
+         padding: .45rem .9rem; font-size: .9rem; }
+button:hover { filter: brightness(.92); }
+table.dataTable thead th { background: var(--accent); color: white; }
+td.counties-toggle { cursor: pointer; color: var(--accent); white-space: nowrap; }
+.county-list { padding: .5rem 1rem; }
+.hint { color: #555; font-size: .9rem; }
+#uploadStatus.success { color: #18794e; }
+#uploadStatus.error { color: #c62828; }
+table.log { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.log th, table.log td { border-bottom: 1px solid #eee; padding: .35rem .5rem; text-align: left; }
+table.log .error { color: #c62828; }
+td.nowrap { white-space: nowrap; }
