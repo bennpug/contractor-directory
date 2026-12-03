@@ -1,0 +1,9 @@
+# One-click deploy on Render (free tier). The SQLite file is rebuilt from the
+# sample spreadsheet whenever the service restarts, so the demo always has data.
+services:
+  - type: web
+    name: contractor-directory
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
