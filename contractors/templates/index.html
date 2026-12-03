@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contractor Directory</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@2.1.8/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Contractor Directory</h1>
+    <p>New York home-renovation contractors, stored in SQL and searchable by category and county.</p>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Find a contractor</h2>
+        <div class="filters">
+            <label>Category
+                <select id="categorySelect"><option value="">All categories</option></select>
+            </label>
+            <label>County served
+                <select id="countySelect"><option value="">All counties</option></select>
+            </label>
+            <button id="clearButton" type="button">Clear filters</button>
+        </div>
+
+        <table id="contractorTable" class="display" style="width:100%">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Website</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Description</th>
+                <th>Counties</th>
+                <th>Category</th>
+            </tr>
+            </thead>
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2>Import a spreadsheet</h2>
+        <p class="hint">Upload an .xlsx or .csv file whose first row has the columns
+            Name, Website, Phone, Address, Description, Counties Served and Category.
+            Existing contractors (same name and phone) are updated, not duplicated.</p>
+        <form id="uploadForm">
+            <input type="file" id="fileInput" name="file" accept=".xlsx,.csv" required>
+            <button type="submit">Upload</button>
+        </form>
+        <p id="uploadStatus" role="status"></p>
+
+        <h3>Upload log</h3>
+        <table id="uploadLog" class="log">
+            <thead>
+            <tr><th>Uploaded (UTC)</th><th>File</th><th>Size</th><th>File modified</th>
+                <th>Loaded</th><th>Skipped</th><th>Status</th><th>Message</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/datatables.net@2.1.8/js/dataTables.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/datatables.net-dt@2.1.8/js/dataTables.dataTables.min.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
