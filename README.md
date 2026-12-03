@@ -4,8 +4,6 @@ A web app for browsing New York home-renovation contractors. Contractor data is 
 
 **Stack:** Python, Flask, SQLite, JavaScript, jQuery, DataTables, pytest, GitHub Actions
 
-![Directory filtered to Suffolk County, with one contractor's counties expanded](docs/screenshot-directory.jpg)
-
 ## Background
 
 The requirements came from a senior software architect who mentored me. Version 1 (2025) was a browser-only page: rows pasted from a spreadsheet went into an in-memory DataTables grid, with nothing saved. He reviewed it and pointed out that pasting a whole sheet failed because of invisible empty columns.
@@ -35,8 +33,6 @@ upload_log (id, file_name, file_size_bytes, file_modified, records_loaded,
 ```
 
 The spreadsheet stores counties as text like `"Suffolk, Nassau"`. Splitting that into a join table makes "who serves Suffolk?" an indexed lookup instead of a `LIKE '%Suffolk%'` scan, which would also wrongly match a county whose name contains another's.
-
-![Upload panel showing a successful import and a rejected file](docs/screenshot-upload.jpg)
 
 ## Run it locally
 
